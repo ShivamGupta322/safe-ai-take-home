@@ -72,7 +72,6 @@ export function createApp(data: CleanResult) {
     res.json({ rawRows: data.rawCount, cleanRows: data.records.length, issues: data.issues });
   });
 
-  app.use('/vendor/chart.js', express.static(path.join(ROOT, 'node_modules/chart.js/dist')));
   app.use(express.static(path.join(ROOT, 'public')));
   return app;
 }
