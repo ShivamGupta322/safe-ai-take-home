@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Service Health</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Service health</h1>
+        <p class="sub" id="asOf">Loading…</p>
+      </div>
+      <form class="filters" id="filters" autocomplete="off">
+        <label>Service
+          <select id="service"><option value="all">All services</option></select>
+        </label>
+        <label>From <input type="date" id="from" /></label>
+        <label>To <input type="date" id="to" /></label>
+        <label>Search <input type="search" id="search" placeholder="name or region" /></label>
+        <button type="button" id="reset">Reset</button>
+      </form>
+    </header>
+
+    <main>
+      <p class="error" id="error" hidden></p>
+
+      <section id="attention" class="attention" aria-live="polite"></section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Services</h2>
+          <span class="hint" id="windowHint"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th class="num">Error rate (recent)</th>
+                <th class="num">p95 (recent)</th>
+                <th class="num">Requests</th>
+                <th class="num">Cost</th>
+                <th class="num">Cost / 1M req</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">Click a row to focus on that service. "Recent" = the last days of the selected range; the arrow compares with the same number of days before.</p>
+      </section>
+
+      <section class="charts">
+        <div class="card">
+          <h2>Daily error rate (%)</h2>
+          <div class="chart-box"><canvas id="errChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Daily p95 latency (ms)</h2>
+          <div class="chart-box"><canvas id="p95Chart"></canvas></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <details id="dq">
+          <summary><h2>Data quality</h2> <span class="hint" id="dqSummary"></span></summary>
+          <ul id="dqList" class="dq-list"></ul>
+        </details>
+      </section>
+    </main>
+
+    <script src="/vendor/chart.js/chart.umd.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
