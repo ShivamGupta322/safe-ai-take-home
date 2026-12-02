@@ -6,7 +6,7 @@
 
 import raw from '../data/service-usage.json' with { type: 'json' };
 import { cleanRecords } from './clean.js';
-import { createApp } from './server.js';
+import { createApp } from './createApp.js';
 
 const data = cleanRecords(raw);
 const app = createApp(data);

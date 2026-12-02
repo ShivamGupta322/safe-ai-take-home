@@ -94,7 +94,7 @@ data/service-usage.json   the raw file, untouched
 src/types.ts              the shapes of raw rows, clean rows and issues
 src/clean.ts              raw rows -> clean rows + a list of issues (all data decisions live here)
 src/analyze.ts            clean rows + filters -> totals, per-service stats, trend flags, chart series
-src/server.ts             Express app: /api/meta, /api/usage, /api/summary, /api/data-quality, static page
+src/createApp.ts          Express app: /api/meta, /api/usage, /api/summary, /api/data-quality, static page
 src/index.ts              reads the file, cleans it once, starts the server
 public/                   index.html, styles.css, app.js (plain JS; Chart.js served from node_modules)
 scripts/profile.ts        data profiling report

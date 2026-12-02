@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { readFileSync } from 'node:fs';
 import { cleanRecords } from '../src/clean.js';
-import { createApp } from '../src/server.js';
+import { createApp } from '../src/createApp.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/service-usage.json', import.meta.url), 'utf8'));
 const app = createApp(cleanRecords(raw));
